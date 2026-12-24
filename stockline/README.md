@@ -8,6 +8,7 @@ An inventory planning demo. It turns a sales forecast into dates: what to order,
 
 - **Plans backward from the forecast.** Finds the day each item runs low, then subtracts the supplier or build time to get the day to act.
 - **Follows shared parts.** Building tents, tarps, packs and hammocks all draws on the same fabric, so the fabric order looks at all four.
+- **Plays the season.** Approve orders and builds day by day, throw curveballs, and compare the result with only reordering once things look low.
 - **Answers "what if."** Change expected sales, supplier delays or the safety cushion and the plan updates.
 - **Tests its forecasts.** Five methods are scored on past months using only the data available at the time. A new method replaces the baseline only if it misses by at least 10% less.
 - **Checks the records first.** Flags placeholder quantities, negative stock and missing SKUs for a person to fix.
@@ -15,7 +16,7 @@ An inventory planning demo. It turns a sales forecast into dates: what to order,
 ## Limits
 
 - It is plain statistics, not machine learning.
-- It assumes steady daily sales within a month and fixed lead times.
+- The plan assumes steady daily sales within a month and fixed lead times. The season adds random swings the plan cannot see.
 - It suggests. A person approves every order.
 
 ## How it was made

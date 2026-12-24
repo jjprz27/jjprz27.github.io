@@ -30,6 +30,9 @@ h3{font-size:28px}.kind{color:var(--soft);font-size:15px;margin:6px 0 14px}
 .about{background:#17452d;color:#fff}.about a{color:#fff}.about div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 44px;margin-top:14px}.about p{margin:0}
 .end{margin-top:28px!important}
 @media(min-width:821px){.hero svg{clip-path:inset(0 -100vw 0 0)}}
+.bases circle{fill:transparent}.bases rect,.bases path{fill:#fff}.bases text{fill:#fff;font:600 21px Inter,system-ui,sans-serif;text-anchor:middle;paint-order:stroke;stroke:#17452d;stroke-width:5px;stroke-linejoin:round}
+.bases a{cursor:pointer;outline:none}.bases a:hover circle,.bases a:focus-visible circle{fill:#ffd16655;stroke:#ffd166;stroke-width:3}
+[id]{scroll-margin-top:28px}.safe{animation:safe 1.6s}@keyframes safe{0%,60%{box-shadow:0 0 0 6px var(--bg),0 0 0 9px #e0a35f}100%{box-shadow:0 0 0 6px transparent,0 0 0 9px transparent}}
 @media(max-width:820px){.hero,.feature,.two,.about div{grid-template-columns:minmax(0,1fr)}.hero{padding-top:40px;gap:8px}.hero svg{max-height:380px}.feature{gap:22px}.feature a.shot{order:-1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -41,7 +44,7 @@ h3{font-size:28px}.kind{color:var(--soft);font-size:15px;margin:6px 0 14px}
     <p>I like finding out why something isn't working, talking to the people who deal with it every day, and helping them fix it.</p>
     <div class="go"><a class="btn" href="#projects">See my projects</a><a class="btn line" href="https://www.linkedin.com/in/javier-j-perez">LinkedIn</a></div>
   </div>
-  <svg viewBox="0 0 600 600" aria-hidden="true">
+  <svg class="field" viewBox="0 0 600 640" role="group" aria-label="Baseball diamond. Each base opens a section.">
     <path d="M300 585 52 337A351 351 0 0 1 548 337Z" fill="#b9713d"/>
     <path d="M300 585 52 337A351 351 0 0 1 60 329L308 577Z" fill="#a56233"/>
     <rect x="201" y="261" width="198" height="198" rx="12" transform="rotate(45 300 360)" fill="#26704a"/>
@@ -49,30 +52,36 @@ h3{font-size:28px}.kind{color:var(--soft);font-size:15px;margin:6px 0 14px}
     <path d="M300 545-160 85M300 545 760 85" stroke="#fff" stroke-width="5"/>
     <circle cx="300" cy="545" r="40" fill="#b9713d"/><ellipse cx="300" cy="366" rx="30" ry="28" fill="#a56233"/><ellipse cx="300" cy="362" rx="30" ry="27" fill="#c77f49"/>
     <rect x="289" y="358" width="22" height="6" fill="#fff"/>
-    <g fill="#fff"><rect x="-13" y="-13" width="26" height="26" transform="translate(470 360) rotate(45)"/><rect x="-13" y="-13" width="26" height="26" transform="translate(300 192) rotate(45)"/><rect x="-13" y="-13" width="26" height="26" transform="translate(130 360) rotate(45)"/><path d="M286 530h28v14l-14 14-14-14z"/></g>
+    <g class="bases">
+      <a href="#stockline" data-base="1"><circle cx="470" cy="360" r="48"/><rect x="-15" y="-15" width="30" height="30" transform="translate(470 360) rotate(45)"/><text x="470" y="425">Stockline</text></a>
+      <a href="#careers" data-base="2"><circle cx="300" cy="192" r="48"/><rect x="-15" y="-15" width="30" height="30" transform="translate(300 192) rotate(45)"/><text x="300" y="158">Youth careers</text></a>
+      <a href="#safety" data-base="3"><circle cx="130" cy="360" r="48"/><rect x="-15" y="-15" width="30" height="30" transform="translate(130 360) rotate(45)"/><text x="130" y="425">Campus safety</text></a>
+      <a href="#about" data-base="4"><circle cx="300" cy="545" r="48"/><path d="M284 528h32v16l-16 16-16-16z"/><text x="300" y="618">About me</text></a>
+    </g>
+    <circle id="runner" cx="300" cy="545" r="11" fill="#ffd166" stroke="#17452d" stroke-width="3" pointer-events="none"/>
   </svg>
 </header>
 <main>
 <section class="band" id="projects">
   <h2>Projects</h2>
-  <article class="feature">
+  <article class="feature" id="stockline">
     <div>
       <h3>Stockline</h3>
-      <p class="kind">Inventory planning demo, from my MBA capstone</p>
-      <p>Stockline takes a sales forecast and works backward to the day you need to order or start building, including the parts several products share. Drag a slider to see what happens if sales jump or a supplier runs late.</p>
+      <p class="kind">Playable inventory planning demo, from my MBA capstone</p>
+      <p>Stockline takes a sales forecast and works backward to the day you need to order or start building, including the parts several products share. You run the season: approve orders, start builds, throw a curveball, and see if you can keep the shelves full until August ends.</p>
       <p>I built it by directing AI coding tools. The company and all the numbers are made up.</p>
-      <p><a class="btn" href="stockline/">Try the demo</a></p>
+      <p><a class="btn" href="stockline/">Play the season</a></p>
     </div>
-    <a class="shot" href="stockline/"><img src="stockline.jpg" width="1250" height="790" alt="Stockline showing a 16-week calendar of what to order and what to build"></a>
+    <a class="shot" href="stockline/"><img src="stockline.jpg" width="1250" height="790" alt="Stockline partway through a season, with a scoreboard, a calendar of orders and builds, and a stock chart for the tent"></a>
   </article>
   <div class="two">
-    <article>
+    <article id="careers">
       <h3>Youth career pathways</h3>
       <p class="kind">CareerSource Central Florida, Labor Market Research Intern</p>
       <p>I led a workforce strategy project across Orange, Osceola and Seminole counties, looking at where young people get stuck on the way to a career. The CEO, COO and board adopted the recommendations and launched a pilot program.</p>
       <ul class="figs"><li><b>17+</b>executive interviews</li><li><b>952</b>survey responses</li><li><b>60+</b>findings</li></ul>
     </article>
-    <article>
+    <article id="safety">
       <h3>Campus safety dashboard</h3>
       <p class="kind">Rollins College, Campus Safety Officer</p>
       <p>Our calls were sitting in a daily log. I turned that log into an Excel dashboard that shows call types by month and by officer, so it's easier to see how the workload changes.</p>
@@ -80,7 +89,7 @@ h3{font-size:28px}.kind{color:var(--soft);font-size:15px;margin:6px 0 14px}
     </article>
   </div>
 </section>
-<section class="band about">
+<section class="band about" id="about">
   <h2>About me</h2>
   <div>
     <p>I just finished my STEM MBA in Business Analytics at Rollins College with a 3.97 GPA, and I worked while I did it. Before that I studied International Relations at Rollins, with minors in Economics and Spanish, and graduated Magna Cum Laude.</p>
@@ -89,5 +98,26 @@ h3{font-size:28px}.kind{color:var(--soft);font-size:15px;margin:6px 0 14px}
   <p class="end"><a href="https://www.linkedin.com/in/javier-j-perez">Message me on LinkedIn</a></p>
 </section>
 </main>
+<script>
+// Click a base and the runner rounds the bags to it, then the page goes to that section.
+const spots = [[300, 545], [470, 360], [300, 192], [130, 360]], runner = document.getElementById("runner");
+let at = 0, frame;
+document.querySelector(".bases").addEventListener("click", e => {
+  const a = e.target.closest("a"); if (!a) return;
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches || e.metaKey || e.ctrlKey) return;
+  e.preventDefault(); cancelAnimationFrame(frame);
+  const from = Math.round(at) % 4, legs = (a.dataset.base % 4 - from + 4) % 4 || (from ? 0 : a.dataset.base === "4" ? 4 : 0), start = performance.now();
+  const run = now => {
+    const t = Math.min(legs, (now - start) / 260), leg = Math.min(Math.floor(t), Math.max(legs - 1, 0)), k = t - leg;
+    const p = spots[(from + leg) % 4], q = spots[(from + leg + 1) % 4];
+    runner.setAttribute("cx", p[0] + (q[0] - p[0]) * k); runner.setAttribute("cy", p[1] + (q[1] - p[1]) * k); at = from + t;
+    if (t < legs) return frame = requestAnimationFrame(run);
+    const goal = document.querySelector(a.getAttribute("href"));
+    history.replaceState(null, "", a.getAttribute("href")); goal.scrollIntoView();
+    goal.classList.remove("safe"); void goal.offsetWidth; goal.classList.add("safe");
+  };
+  run(start);
+});
+</script>
 </body>
 </html>

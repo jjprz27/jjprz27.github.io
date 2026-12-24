@@ -39,6 +39,14 @@ export const HISTORY = Object.fromEntries(PRODUCTS.map((p, i) => {
     return { month, value: Math.round(level * SEASON[Number(month.slice(5)) - 1] * (0.68 + rand() * 0.64)) };
   })];
 }));
+// What customers really do each day once the season starts. The planner never sees this ahead of time.
+export function actualDemand(product, day) {
+  const i = PRODUCTS.indexOf(product), date = new Date(Date.parse(TODAY + "T00:00:00Z") + day * 864e5);
+  const swing = n => { const r = Math.sin(n * 127.1 + i * 311.7) * 43758.5453; return r - Math.floor(r); };
+  const level = product.base * (1 + GROWTH) ** (day / 365) * SEASON[date.getUTCMonth()] / 30.4;
+  const week = 0.7 + swing(Math.floor(day / 7) + 1) * 0.6, daily = 0.6 + swing(day + 500) * 0.8;
+  return level * week * daily;
+}
 export const TOTAL = HISTORY[PRODUCTS[0].id].map((h, t) => ({ month: h.month, value: PRODUCTS.reduce((s, p) => s + HISTORY[p.id][t].value, 0) }));
 
 // What the store system "says" is in stock, including the mistakes a real export tends to have.

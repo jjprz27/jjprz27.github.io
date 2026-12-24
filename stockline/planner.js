@@ -36,7 +36,7 @@ export function buildPlan({ products, components, forecasts, today, lift = 0, de
     const low = lowDay(p.stock, demand, buffer), lead = p.days + (p.type === "buy" ? delay : 0);
     const need = low ?? horizon;
     items.push({ id: p.id, name: p.name, kind: p.type, unit: "units", stock: p.stock, lead, low, act: low === null ? null : low - lead,
-      qty: low === null ? 0 : Math.ceil(quantity(demand, need) / 10) * 10, cost: p.cost, parts: p.parts || null });
+      qty: low === null ? 0 : Math.ceil(quantity(demand, need) / 10) * 10, cost: p.cost, parts: p.parts || null, demand });
     // Parts are used when units are built, which is `days` before they are needed on the shelf.
     if (p.parts) for (const [id, per] of Object.entries(p.parts)) {
       const part = partDemand.get(id);
@@ -48,7 +48,7 @@ export function buildPlan({ products, components, forecasts, today, lift = 0, de
     const { demand, users } = partDemand.get(c.id);
     const low = lowDay(c.stock, demand, buffer), lead = c.days + delay;
     items.push({ id: c.id, name: c.name, kind: "part", unit: c.unit, stock: c.stock, lead, low, act: low === null ? null : low - lead,
-      qty: low === null ? 0 : Math.ceil(quantity(demand, low) / c.pack) * c.pack, cost: c.cost, users });
+      qty: low === null ? 0 : Math.ceil(quantity(demand, low) / c.pack) * c.pack, cost: c.cost, users, demand });
   }
   return items.map(i => ({ ...i, status: status(i.act) })).sort((a, b) => (a.act ?? 1e9) - (b.act ?? 1e9));
 }

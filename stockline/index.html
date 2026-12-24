@@ -4,72 +4,89 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Stockline demo</title>
-<meta name="description" content="Inventory planning demo: a sales forecast turned into order and build dates, with shared parts included. Sample data only.">
-<meta property="og:title" content="Stockline: what to order, what to build, and by when">
-<meta property="og:description" content="An inventory planning demo by Javier J. Perez. Sample data only.">
+<meta name="description" content="Run a season at a made-up camping company: approve orders, start builds and keep shelves full. An inventory planning demo with sample data.">
+<meta property="og:title" content="Stockline: can you keep the shelves full all summer?">
+<meta property="og:description" content="A playable inventory planning demo by Javier J. Perez. Sample data only.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231f6f9c'/><path d='M7 22h7M11 15h10M17 8h8' stroke='white' stroke-width='4' stroke-linecap='round'/></svg>">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-<header class="band top">
-  <p class="brand"><b>Stockline</b> <span>Sample data for a made-up company, Fernway Trail Co.</span></p>
-  <h1 id="headline">What to order, what to build, and by when</h1>
-  <p class="lede" id="sub"></p>
-  <form class="controls" id="controls">
-    <label for="lift">Sales vs. forecast <output id="liftOut" for="lift"></output><input type="range" id="lift" min="-30" max="50" step="5" value="0"></label>
-    <label for="delay">Suppliers running late <output id="delayOut" for="delay"></output><input type="range" id="delay" min="0" max="30" step="1" value="0"></label>
-    <label for="buffer">Safety cushion <output id="bufferOut" for="buffer"></output><input type="range" id="buffer" min="7" max="45" step="1" value="21"></label>
-    <button type="reset">Reset</button>
-  </form>
+<body class="app">
+<header class="shell">
+  <a class="logo" href="#plan">Stockline</a>
+  <nav aria-label="Pages"><a href="#plan">Plan</a><a href="#map">Supply map</a><a href="#forecast">Forecast</a><a href="#records">Records</a><a href="#about">About</a></nav>
 </header>
 
 <main>
-<section class="band plan" aria-labelledby="planTitle">
-  <div class="split">
-    <div>
-      <h2 id="planTitle">Next 16 weeks</h2>
-      <p class="key"><span><i class="k buy"></i>Order from a supplier</span><span><i class="k build"></i>Build in-house</span><span>Each bar runs from the day to act to the day stock runs low.</span></p>
-      <div class="axis" id="axis" aria-hidden="true"></div>
-      <div id="rows"></div>
-      <p class="more" id="more"></p>
+<section class="page" id="p-plan">
+  <div class="score">
+    <div class="clock"><small id="left"></small><b id="date"></b><span class="prog"><i id="prog"></i></span></div>
+    <dl><div><dt>Orders filled</dt><dd id="sFilled"></dd></div><div><dt>Sales missed</dt><dd id="sMissed"></dd></div><div><dt>Spent on stock</dt><dd id="sSpent"></dd></div><div><dt>Orders on the way</dt><dd id="sWay"></dd></div></dl>
+    <div class="play"><button type="button" class="go" id="play">Play the season</button><button type="button" id="week">Skip a week</button><button type="button" id="ball">Throw a curveball</button><button type="button" id="again">Start over</button></div>
+  </div>
+  <p class="news" id="news" role="status"></p>
+  <div class="band" id="end" hidden></div>
+  <div class="band work" id="work">
+    <div class="titleRow"><h1 id="headline"></h1><button type="button" class="main" id="all"></button></div>
+    <p class="lede" id="sub">You run Fernway Trail Co., a made-up camping company, and the summer rush is coming. Approve orders and builds in time to keep the shelves full. The season stops whenever something needs you.</p>
+    <div class="split">
+      <div>
+        <p class="key"><span><i class="k buy"></i>Order from a supplier</span><span><i class="k build"></i>Build in-house</span><span>Each bar runs from the day to act to the day stock runs low.</span></p>
+        <div class="axis" id="axis" aria-hidden="true"></div>
+        <div id="rows"></div>
+        <p class="more" id="more"></p>
+      </div>
+      <aside id="detail"></aside>
     </div>
-    <aside id="detail" aria-live="polite"></aside>
+    <h2 class="what">What if</h2>
+    <form class="controls" id="controls">
+      <label for="lift">Customers buy <output id="liftOut" for="lift"></output><input type="range" id="lift" min="-30" max="50" step="5" value="0"></label>
+      <label for="delay">Suppliers run late <output id="delayOut" for="delay"></output><input type="range" id="delay" min="0" max="30" step="1" value="0"></label>
+      <label for="buffer">Safety cushion <output id="bufferOut" for="buffer"></output><input type="range" id="buffer" min="7" max="45" step="1" value="21"></label>
+      <button type="reset">Reset</button>
+    </form>
+    <label class="check" for="auto"><input type="checkbox" id="auto"> Approve everything on time for me while the season plays</label>
   </div>
 </section>
 
-<section class="band tint" aria-labelledby="fcTitle">
-  <h2 id="fcTitle">The forecast has to earn its place</h2>
-  <p class="text" id="fcText"></p>
+<section class="page band" id="p-map" hidden>
+  <h1>Supply map</h1>
+  <p class="lede" id="mapText"></p>
+  <div class="map" id="mapBox"><svg id="wires" aria-hidden="true"></svg><div class="col" id="parts"><h2>Parts you order</h2></div><div class="col" id="built"><h2>Products you build</h2></div></div>
+  <h2 class="what">Products you buy finished</h2>
+  <div class="bought" id="bought"></div>
+</section>
+
+<section class="page band" id="p-forecast" hidden>
+  <h1>The forecast has to earn its place</h1>
+  <p class="lede" id="fcText"></p>
   <div class="split even">
     <div>
-      <label for="method" class="pick">Forecast method <select id="method"></select></label>
       <p class="key"><span><i class="line past"></i>Units sold</span><span><i class="line next"></i>Forecast</span></p>
       <div class="chart"><svg id="chart" role="img" aria-label="Monthly units sold over the last 24 months and forecast for the next 12"></svg><div class="tip" id="tip" hidden></div></div>
       <details><summary>See the numbers</summary><div class="scroll"><table id="fcTable"></table></div></details>
     </div>
     <div>
-      <h3>Average miss when tested on past months</h3>
+      <h2 class="small">Average miss on past months. Pick a method to run the plan on it.</h2>
       <div id="tests"></div>
-      <p class="note">Each method forecast one to three months ahead using only the months before. Lower is better. These are tests on made-up history, not a promise about the future.</p>
+      <p class="note">Each method forecast one to three months ahead using only the months before. Lower is better. These are tests on made-up history. <a href="methodology.html">Read the methodology</a></p>
     </div>
   </div>
 </section>
 
-<section class="band" aria-labelledby="recTitle">
-  <h2 id="recTitle"></h2>
-  <p class="text">Order dates are only as good as the stock counts behind them, so the records get checked first. Three kinds of mistakes get flagged for a person to fix. Nothing is corrected on its own.</p>
-  <label class="check" for="clean"><input type="checkbox" id="clean"> Leave flagged records out of the total</label>
-  <div class="scroll"><table class="stack" id="records"></table></div>
+<section class="page band" id="p-records" hidden>
+  <h1 id="recTitle"></h1>
+  <p class="lede">Order dates are only as good as the stock counts behind them. The check flags records that look wrong, and you decide which ones to set aside.</p>
+  <div class="scroll"><table class="stack" id="recTable"></table></div>
 </section>
 
-<section class="band dark" aria-labelledby="aboutTitle">
-  <h2 id="aboutTitle">Where this came from</h2>
-  <div class="split even">
+<section class="page band" id="p-about" hidden>
+  <h1>Where this came from</h1>
+  <div class="split even prose">
     <p>I'm Javier Perez. For my MBA capstone at Rollins, my team advised a small company on inventory planning. I led the data analysis and built a planning app for the project. This is a rebuilt demo of that idea. The company, products and numbers here are all made up.</p>
-    <p>I built it by directing AI coding tools, Claude Code and Codex: I set the problem, the rules and the checks. The forecasting is plain statistics, not machine learning. It assumes steady daily sales within a month and fixed lead times, and a person approves every order.</p>
+    <p>I built it by directing AI coding tools, Claude Code and Codex: I set the problem, the rules and the checks. The forecasting is plain statistics, not machine learning. The plan assumes steady daily sales within a month and fixed lead times. The season you play adds random swings the plan can't see.</p>
   </div>
-  <p><a href="methodology.html">Read the methodology</a> &nbsp; <a href="../">See my other projects</a> &nbsp; <a href="https://www.linkedin.com/in/javier-j-perez">Connect with me on LinkedIn</a></p>
+  <p class="links"><a href="methodology.html">Read the methodology</a><a href="../">See my other projects</a><a href="https://www.linkedin.com/in/javier-j-perez">Connect with me on LinkedIn</a></p>
 </section>
 </main>
 <script type="module" src="app.js"></script>
