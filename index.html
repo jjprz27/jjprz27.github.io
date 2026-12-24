@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stockline demo</title>
+<meta name="description" content="Inventory planning demo: a sales forecast turned into order and build dates, with shared parts included. Sample data only.">
+<meta property="og:title" content="Stockline: what to order, what to build, and by when">
+<meta property="og:description" content="An inventory planning demo by Javier J. Perez. Sample data only.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231f6f9c'/><path d='M7 22h7M11 15h10M17 8h8' stroke='white' stroke-width='4' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="band top">
+  <p class="brand"><b>Stockline</b> <span>Sample data for a made-up company, Fernway Trail Co.</span></p>
+  <h1 id="headline">What to order, what to build, and by when</h1>
+  <p class="lede" id="sub"></p>
+  <form class="controls" id="controls">
+    <label for="lift">Sales vs. forecast <output id="liftOut" for="lift"></output><input type="range" id="lift" min="-30" max="50" step="5" value="0"></label>
+    <label for="delay">Suppliers running late <output id="delayOut" for="delay"></output><input type="range" id="delay" min="0" max="30" step="1" value="0"></label>
+    <label for="buffer">Safety cushion <output id="bufferOut" for="buffer"></output><input type="range" id="buffer" min="7" max="45" step="1" value="21"></label>
+    <button type="reset">Reset</button>
+  </form>
+</header>
+
+<main>
+<section class="band plan" aria-labelledby="planTitle">
+  <div class="split">
+    <div>
+      <h2 id="planTitle">Next 16 weeks</h2>
+      <p class="key"><span><i class="k buy"></i>Order from a supplier</span><span><i class="k build"></i>Build in-house</span><span>Each bar runs from the day to act to the day stock runs low.</span></p>
+      <div class="axis" id="axis" aria-hidden="true"></div>
+      <div id="rows"></div>
+      <p class="more" id="more"></p>
+    </div>
+    <aside id="detail" aria-live="polite"></aside>
+  </div>
+</section>
+
+<section class="band tint" aria-labelledby="fcTitle">
+  <h2 id="fcTitle">The forecast has to earn its place</h2>
+  <p class="text" id="fcText"></p>
+  <div class="split even">
+    <div>
+      <label for="method" class="pick">Forecast method <select id="method"></select></label>
+      <p class="key"><span><i class="line past"></i>Units sold</span><span><i class="line next"></i>Forecast</span></p>
+      <div class="chart"><svg id="chart" role="img" aria-label="Monthly units sold over the last 24 months and forecast for the next 12"></svg><div class="tip" id="tip" hidden></div></div>
+      <details><summary>See the numbers</summary><div class="scroll"><table id="fcTable"></table></div></details>
+    </div>
+    <div>
+      <h3>Average miss when tested on past months</h3>
+      <div id="tests"></div>
+      <p class="note">Each method forecast one to three months ahead using only the months before. Lower is better. These are tests on made-up history, not a promise about the future.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="recTitle">
+  <h2 id="recTitle"></h2>
+  <p class="text">Order dates are only as good as the stock counts behind them, so the records get checked first. Three kinds of mistakes get flagged for a person to fix. Nothing is corrected on its own.</p>
+  <label class="check" for="clean"><input type="checkbox" id="clean"> Leave flagged records out of the total</label>
+  <div class="scroll"><table class="stack" id="records"></table></div>
+</section>
+
+<section class="band dark" aria-labelledby="aboutTitle">
+  <h2 id="aboutTitle">Where this came from</h2>
+  <div class="split even">
+    <p>I'm Javier Perez. For my MBA capstone at Rollins, my team advised a small company on inventory planning. I led the data analysis and built a planning app for the project. This is a rebuilt demo of that idea. The company, products and numbers here are all made up.</p>
+    <p>I built it by directing AI coding tools, Claude Code and Codex: I set the problem, the rules and the checks. The forecasting is plain statistics, not machine learning. It assumes steady daily sales within a month and fixed lead times, and a person approves every order.</p>
+  </div>
+  <p><a href="https://www.linkedin.com/in/javier-j-perez">Connect with me on LinkedIn</a></p>
+</section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
