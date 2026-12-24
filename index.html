@@ -3,75 +3,90 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Stockline demo</title>
-<meta name="description" content="Inventory planning demo: a sales forecast turned into order and build dates, with shared parts included. Sample data only.">
-<meta property="og:title" content="Stockline: what to order, what to build, and by when">
-<meta property="og:description" content="An inventory planning demo by Javier J. Perez. Sample data only.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231f6f9c'/><path d='M7 22h7M11 15h10M17 8h8' stroke='white' stroke-width='4' stroke-linecap='round'/></svg>">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
-<link rel="stylesheet" href="styles.css">
+<title>Javier J. Perez</title>
+<meta name="description" content="Projects by Javier J. Perez, STEM MBA in Business Analytics: inventory planning, labor market research and operations reporting.">
+<meta property="og:title" content="Javier J. Perez: projects">
+<meta property="og:description" content="Inventory planning, labor market research and operations reporting.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231d5a3a'/><path d='M16 6 26 16 16 26 6 16z' fill='none' stroke='white' stroke-width='3'/></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Zilla+Slab:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101613);--ink:light-dark(#15201a,#edf3ef);--soft:light-dark(#4f5c54,#a8b7ae);--rule:light-dark(#d3dcd6,#2b3831);--link:light-dark(#1d5a3a,#8fd3ab);--grass:#1d5a3a;--slab:"Zilla Slab",Rockwell,Georgia,serif}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-inline:max(16px,5vw,calc((100vw - 1160px)/2));padding-block:clamp(36px,5vw,72px)}
+h1,h2,h3{font-family:var(--slab);font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+a{color:var(--link);text-underline-offset:3px}:focus-visible{outline:3px solid #e0a35f;outline-offset:3px}
+.hero{position:relative;overflow:hidden;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:32px;padding-block:0;background:repeating-linear-gradient(135deg,#1d5a3a 0 70px,#205f3e 70px 140px)}
+.hero h1{font-size:clamp(44px,7vw,84px)}.hero p{font-size:clamp(18px,2vw,21px);max-width:34ch;margin:18px 0 26px}
+.hero svg{display:block;width:100%;max-height:600px;overflow:visible}
+.go{display:flex;flex-wrap:wrap;gap:12px}.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:6px;font-weight:600;text-decoration:none;background:#fff;color:#17452d}.btn.line{background:#17452d;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+h2{font-size:clamp(28px,3.4vw,40px)}
+.feature{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;align-items:center;margin-top:28px}
+.feature img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:8px}
+h3{font-size:28px}.kind{color:var(--soft);font-size:15px;margin:6px 0 14px}
+.feature .btn,.feature .btn:visited{background:var(--grass);color:#fff}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px;margin-top:56px;padding-top:40px;border-top:1px solid var(--rule)}
+.figs{display:flex;flex-wrap:wrap;gap:14px 32px;margin:18px 0 0;padding:0;list-style:none}.figs b{display:block;font:700 34px/1.1 var(--slab)}.figs li{font-size:15px;color:var(--soft)}.figs b{color:var(--ink)}
+.about{background:#17452d;color:#fff}.about a{color:#fff}.about div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 44px;margin-top:14px}.about p{margin:0}
+.end{margin-top:28px!important}
+@media(max-width:820px){.hero,.feature,.two,.about div{grid-template-columns:minmax(0,1fr)}.hero{padding-top:40px;gap:8px}.hero svg{max-height:380px}.feature{gap:22px}.feature a.shot{order:-1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-<header class="band top">
-  <p class="brand"><b>Stockline</b> <span>Sample data for a made-up company, Fernway Trail Co.</span></p>
-  <h1 id="headline">What to order, what to build, and by when</h1>
-  <p class="lede" id="sub"></p>
-  <form class="controls" id="controls">
-    <label for="lift">Sales vs. forecast <output id="liftOut" for="lift"></output><input type="range" id="lift" min="-30" max="50" step="5" value="0"></label>
-    <label for="delay">Suppliers running late <output id="delayOut" for="delay"></output><input type="range" id="delay" min="0" max="30" step="1" value="0"></label>
-    <label for="buffer">Safety cushion <output id="bufferOut" for="buffer"></output><input type="range" id="buffer" min="7" max="45" step="1" value="21"></label>
-    <button type="reset">Reset</button>
-  </form>
+<header class="band hero">
+  <div>
+    <h1>Javier J. Perez</h1>
+    <p>I like finding out why something isn't working, talking to the people who deal with it every day, and helping them fix it.</p>
+    <div class="go"><a class="btn" href="#projects">See my projects</a><a class="btn line" href="https://www.linkedin.com/in/javier-j-perez">LinkedIn</a></div>
+  </div>
+  <svg viewBox="0 0 600 600" aria-hidden="true">
+    <path d="M300 585 52 337A351 351 0 0 1 548 337Z" fill="#b9713d"/>
+    <path d="M300 585 52 337A351 351 0 0 1 60 329L308 577Z" fill="#a56233"/>
+    <rect x="201" y="261" width="198" height="198" rx="12" transform="rotate(45 300 360)" fill="#26704a"/>
+    <path d="M300 220V500L160 360Z" fill="#2b7a51"/>
+    <path d="M300 545-160 85M300 545 760 85" stroke="#fff" stroke-width="5"/>
+    <circle cx="300" cy="545" r="40" fill="#b9713d"/><ellipse cx="300" cy="366" rx="30" ry="28" fill="#a56233"/><ellipse cx="300" cy="362" rx="30" ry="27" fill="#c77f49"/>
+    <rect x="289" y="358" width="22" height="6" fill="#fff"/>
+    <g fill="#fff"><rect x="-13" y="-13" width="26" height="26" transform="translate(470 360) rotate(45)"/><rect x="-13" y="-13" width="26" height="26" transform="translate(300 192) rotate(45)"/><rect x="-13" y="-13" width="26" height="26" transform="translate(130 360) rotate(45)"/><path d="M286 530h28v14l-14 14-14-14z"/></g>
+  </svg>
 </header>
-
 <main>
-<section class="band plan" aria-labelledby="planTitle">
-  <div class="split">
+<section class="band" id="projects">
+  <h2>Projects</h2>
+  <article class="feature">
     <div>
-      <h2 id="planTitle">Next 16 weeks</h2>
-      <p class="key"><span><i class="k buy"></i>Order from a supplier</span><span><i class="k build"></i>Build in-house</span><span>Each bar runs from the day to act to the day stock runs low.</span></p>
-      <div class="axis" id="axis" aria-hidden="true"></div>
-      <div id="rows"></div>
-      <p class="more" id="more"></p>
+      <h3>Stockline</h3>
+      <p class="kind">Inventory planning demo, from my MBA capstone</p>
+      <p>Stockline takes a sales forecast and works backward to the day you need to order or start building, including the parts several products share. Drag a slider to see what happens if sales jump or a supplier runs late.</p>
+      <p>I built it by directing AI coding tools. The company and all the numbers are made up.</p>
+      <p><a class="btn" href="stockline/">Try the demo</a></p>
     </div>
-    <aside id="detail" aria-live="polite"></aside>
+    <a class="shot" href="stockline/"><img src="stockline.jpg" width="1250" height="790" alt="Stockline showing a 16-week calendar of what to order and what to build"></a>
+  </article>
+  <div class="two">
+    <article>
+      <h3>Youth career pathways</h3>
+      <p class="kind">CareerSource Central Florida, Labor Market Research Intern</p>
+      <p>I led a workforce strategy project across Orange, Osceola and Seminole counties, looking at where young people get stuck on the way to a career. The CEO, COO and board adopted the recommendations and launched a pilot program.</p>
+      <ul class="figs"><li><b>17+</b>executive interviews</li><li><b>952</b>survey responses</li><li><b>60+</b>findings</li></ul>
+    </article>
+    <article>
+      <h3>Campus safety dashboard</h3>
+      <p class="kind">Rollins College, Campus Safety Officer</p>
+      <p>Our calls were sitting in a daily log. I turned that log into an Excel dashboard that shows call types by month and by officer, so it's easier to see how the workload changes.</p>
+      <ul class="figs"><li><b>50+</b>incidents a year</li><li><b>3,000+</b>students on campus</li></ul>
+    </article>
   </div>
 </section>
-
-<section class="band tint" aria-labelledby="fcTitle">
-  <h2 id="fcTitle">The forecast has to earn its place</h2>
-  <p class="text" id="fcText"></p>
-  <div class="split even">
-    <div>
-      <label for="method" class="pick">Forecast method <select id="method"></select></label>
-      <p class="key"><span><i class="line past"></i>Units sold</span><span><i class="line next"></i>Forecast</span></p>
-      <div class="chart"><svg id="chart" role="img" aria-label="Monthly units sold over the last 24 months and forecast for the next 12"></svg><div class="tip" id="tip" hidden></div></div>
-      <details><summary>See the numbers</summary><div class="scroll"><table id="fcTable"></table></div></details>
-    </div>
-    <div>
-      <h3>Average miss when tested on past months</h3>
-      <div id="tests"></div>
-      <p class="note">Each method forecast one to three months ahead using only the months before. Lower is better. These are tests on made-up history, not a promise about the future.</p>
-    </div>
+<section class="band about">
+  <h2>About me</h2>
+  <div>
+    <p>I just finished my STEM MBA in Business Analytics at Rollins College with a 3.97 GPA, and I worked while I did it. Before that I studied International Relations at Rollins, with minors in Economics and Spanish, and graduated Magna Cum Laude.</p>
+    <p>I was captain of the Rollins baseball team, so I know how to take coaching and put the team first. I speak English and Spanish, and I live in Central Florida.</p>
   </div>
-</section>
-
-<section class="band" aria-labelledby="recTitle">
-  <h2 id="recTitle"></h2>
-  <p class="text">Order dates are only as good as the stock counts behind them, so the records get checked first. Three kinds of mistakes get flagged for a person to fix. Nothing is corrected on its own.</p>
-  <label class="check" for="clean"><input type="checkbox" id="clean"> Leave flagged records out of the total</label>
-  <div class="scroll"><table class="stack" id="records"></table></div>
-</section>
-
-<section class="band dark" aria-labelledby="aboutTitle">
-  <h2 id="aboutTitle">Where this came from</h2>
-  <div class="split even">
-    <p>I'm Javier Perez. For my MBA capstone at Rollins, my team advised a small company on inventory planning. I led the data analysis and built a planning app for the project. This is a rebuilt demo of that idea. The company, products and numbers here are all made up.</p>
-    <p>I built it by directing AI coding tools, Claude Code and Codex: I set the problem, the rules and the checks. The forecasting is plain statistics, not machine learning. It assumes steady daily sales within a month and fixed lead times, and a person approves every order.</p>
-  </div>
-  <p><a href="https://www.linkedin.com/in/javier-j-perez">Connect with me on LinkedIn</a></p>
+  <p class="end"><a href="https://www.linkedin.com/in/javier-j-perez">Message me on LinkedIn</a></p>
 </section>
 </main>
-<script type="module" src="app.js"></script>
 </body>
 </html>
