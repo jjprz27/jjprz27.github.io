@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stockline methodology</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="band" style="max-width:820px;margin:0 auto">
+<style>main h2{margin-top:32px;font-size:24px}main li{margin-bottom:8px}main a{color:var(--buy)}</style>
+<h1>How the planning works</h1>
+<p class="lede">A methodology report for Stockline. It explains the approach without any client figures or identifying details.</p>
+<h2>The question</h2>
+<p>A small company that buys some items and builds others needs to know what to act on, and by when, before it runs out.</p>
+<h2>Check the records first</h2>
+<p>A plan is only as good as the stock counts behind it. Placeholder quantities, negative stock and missing product codes are flagged for a person to fix. Nothing is corrected automatically.</p>
+<h2>Forecast demand</h2>
+<p>Each method only sees the sales history available at the time of the forecast.</p>
+<ul>
+<li><b>Seasonal pattern and recent pace (the baseline):</b> the usual shape of the year, scaled to how fast things are selling now.</li>
+<li><b>Same month last year:</b> a simple repeat of the matching month.</li>
+<li><b>Same month last year with yearly growth:</b> the repeat, adjusted for how the business is growing or shrinking.</li>
+<li><b>Regression:</b> a growth trend plus an effect for each calendar month.</li>
+<li><b>Exponential smoothing (Holt-Winters):</b> level, trend and season, weighting recent history.</li>
+</ul>
+<h2>Make each method earn its place</h2>
+<p>Methods are tested by standing at a past month, forecasting forward, and comparing with what actually sold. Another method replaces the baseline only if it has enough evidence, is clearly more accurate and does not lean noticeably further high or low. Otherwise the baseline stays.</p>
+<h2>Plan backward</h2>
+<p>The forecast is spread across the days ahead. The plan finds when stock would fall below a safety cushion, then subtracts the supplier or build time to get the day to act. Parts shared by several products combine their demand.</p>
+<h2>Ask what if</h2>
+<p>Expected sales, supplier delays and the safety cushion can be changed to see how the plan moves.</p>
+<h2>Limits</h2>
+<p>This is plain statistics, not machine learning. It assumes steady daily sales within a month and fixed lead times. It suggests, and a person approves every order.</p>
+<h2>My role</h2>
+<p>This grew out of my MBA capstone, where I led the data analysis. I built it by directing AI coding tools (Claude Code and Codex): I set the problem, the rules and the checks.</p>
+<p><a href="./">Back to the demo</a> &nbsp; <a href="../">Portfolio</a></p>
+</main>
+</body>
+</html>
